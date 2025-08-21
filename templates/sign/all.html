@@ -1,0 +1,29 @@
+{% extends "sign/base.html" %}
+{% block content %}
+<h2>All Documents</h2>
+
+{% for doc in docs %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <p><b>{{ doc.title }}</b></p>
+        <a href="{{ doc.file.url }}" target="_blank">📄 View Document</a><br>
+
+        <p><small>Assigned to: {{ doc.assign_to }}</small></p>
+
+        {% if doc.is_signed %}
+            <p>✅ Signature completed</p>
+            <a href="{% url 'download_signed' doc.envelope_id %}">⬇️ Download Signed Document</a>
+        {% else %}
+            <p>⏳ Signature pending</p>
+
+            {% if request.user == doc.assign_to %}
+                <!-- Assigned user can start signing -->
+                <a href="{% url 'start_signing' doc.id %}">✍️ Start Signing</a>
+            {% else %}
+                <p><i>Waiting for {{ doc.assign_to }}</i></p>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endfor %}
+
+
+{% endblock content %}

@@ -1,0 +1,13 @@
+{% extends "sign/base.html" %}
+{% block content %}
+<h2>✅ Document Signed Successfully</h2>
+<p>Your signed document is ready for download.</p>
+
+
+
+<br><br>
+
+<a href="{% url 'home' %}" class="btn btn-secondary">
+    🏠 Go to Home
+</a>
+{% endblock %}
